@@ -18,7 +18,21 @@ type frame = {
 
 }
 
-let project () : frame Flux.flux = Flux.constant ({score = 67; posJoueur = int_of_float(frame_w)/2; posEnnemi ={posPrincipale = (0,0); offset = [|[|true;true|];[|true;true|]|]}; posMissile = None; posBombes = []; posBriques = []})
+let project () : frame Flux.flux = Flux.constant ({score = 67; posJoueur = int_of_float(frame_w)/2; posEnnemi ={posPrincipale = (25,800); offset = [|[|true;true|];[|true;true|]|]}; posMissile = None; posBombes = []; posBriques = []})
 let draw (frame : frame) : unit = 
-  set_color yellow;
-  fill_rect frame.posJoueur 10 20 20
+  set_color green;
+  fill_rect frame.posJoueur 10 (int_of_float tank_w) (int_of_float Config.tank_h);
+
+  set_color magenta;
+  let x0,y0 = frame.posEnnemi.posPrincipale in
+  let nx = Array.length frame.posEnnemi.offset in
+  let ny = Array.length frame.posEnnemi.offset.(1) in
+  let rec draw_ennemy x y =
+    match x,y with
+    | _,tempy when tempy = ny -> () (*fin*)
+    | tempx,_ when tempx = nx ->draw_ennemy 0 (y+1)
+    | _,_ -> 
+      fill_circle (x0 + x*ennemy_offset) (y0 + y*ennemy_offset) ennemy_size;
+      draw_ennemy (x+1) y
+  in
+  draw_ennemy 0 0;

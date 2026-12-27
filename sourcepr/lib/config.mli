@@ -13,3 +13,12 @@ val frame_h : float
 val tank_w : float
 (** Largeur du tank, en pixels. [Input.controls] borne l'abscisse de la souris
     pour qu'un tank de cette largeur reste dans le cadre. *)
+
+val tank_h : float
+(** Hauteur du tank *)
+
+val ennemy_offset : int
+(** Ecart en pixel entre chaque ennemy selon x et y*)
+
+val ennemy_size : int
+(** Taille en pixel de chaque ennemy*)
