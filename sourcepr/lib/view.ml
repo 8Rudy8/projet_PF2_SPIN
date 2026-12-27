@@ -18,7 +18,7 @@ type frame = {
 
 }
 
-let project () : frame Flux.flux = Flux.constant ({score = 67; posJoueur = int_of_float(frame_w)/2; posEnnemi ={posPrincipale = (25,800); offset = [|[|true;true|];[|true;true|]|]}; posMissile = None; posBombes = []; posBriques = []})
+let project () : frame Flux.flux = Flux.constant ({score = 67; posJoueur = int_of_float(frame_w)/2; posEnnemi ={posPrincipale = (25,800); offset = [|[|true;true|];[|true;true|]|]}; posMissile = Some(200,450); posBombes = []; posBriques = []})
 let draw (frame : frame) : unit = 
   set_color green;
   fill_rect frame.posJoueur 10 (int_of_float tank_w) (int_of_float Config.tank_h);
@@ -36,3 +36,8 @@ let draw (frame : frame) : unit =
       draw_ennemy (x+1) y
   in
   draw_ennemy 0 0;
+
+  set_color cyan;
+  match frame.posMissile with
+  | None -> ()
+  | Some(x,y) -> fill_rect x y missile_w missile_h

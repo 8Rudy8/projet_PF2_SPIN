@@ -17,6 +17,12 @@ val tank_w : float
 val tank_h : float
 (** Hauteur du tank *)
 
+val missile_w : int
+(** Largeur du missile *)
+
+val missile_h : int
+(** Hauteur du missile *)
+
 val ennemy_offset : int
 (** Ecart en pixel entre chaque ennemy selon x et y*)
 
