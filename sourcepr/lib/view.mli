@@ -12,8 +12,8 @@ type frame = {
   posBombes : (int * int) list;
   posBriques : (int * int) list;
 }
-
-val project : unit -> frame Flux.flux
+(*prend en entrée le flux de position du joueur (d'autre infos seront à ajouter + tard)*)
+val project : int Flux.flux -> frame Flux.flux
 (** [project ()] produit le flux des éléments du jeu qui ont vocation à être
     affichés. Le résultat s'arrête quand l'un de ces flux s'arrête. *)
 
