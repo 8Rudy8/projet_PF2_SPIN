@@ -18,4 +18,4 @@ let start (): int Flux.flux =
   | None -> failwith("erreur : fin flux positions joueur")
   | Some (posplayer, newpositions) -> Flux.cons posplayer (to_next_frame inputs)
   *)
-  Flux.map (fun (inp : Input.t) : int -> int_of_float inp.x) Input.controls
+  Flux.map (fun (inp : Input.t) : int -> int_of_float (inp.x -. tank_w /. 2.)) Input.controls
