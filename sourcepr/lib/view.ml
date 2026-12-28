@@ -40,3 +40,9 @@ let draw (frame : frame) : unit =
   match frame.posMissile with
   | None -> ()
   | Some(x,y) -> fill_rect x y missile_w missile_h
+
+  (**A faire l'affchiage des briques si il y en a*)
+
+  (**A faire l'affchiage des bombes si il y en a*)
+
+  (**A faire l'affchiage du score si il y en a*)
