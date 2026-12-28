@@ -27,4 +27,13 @@ val ennemy_offset : int
 (** Ecart en pixel entre chaque ennemy selon x et y*)
 
 val ennemy_size : int
-(** Taille en pixel de chaque ennemy*)
+(** Taille (Diamètre) en pixel de chaque ennemy*)
+
+val bombe_size : int
+(** Taille (Diamètre) en pixel d'une bombe*)
+
+val brique_w : int
+(** Largeur d'une brique *)
+
+val brique_h : int
+(** Hauteur d'une brique *)

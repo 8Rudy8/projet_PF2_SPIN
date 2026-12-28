@@ -14,11 +14,10 @@ type frame = {
   posEnnemi : ennemisframe;
   posMissile : (int * int) option;
   posBombes : (int * int) list;
-  posBriques : (int * int) list list;
-
+  posBriques : (int * int) list;
 }
 
-let project () : frame Flux.flux = Flux.constant ({score = 67; posJoueur = int_of_float(frame_w)/2; posEnnemi ={posPrincipale = (25,800); offset = [|[|true;true|];[|true;true|]|]}; posMissile = Some(200,450); posBombes = []; posBriques = []})
+let project () : frame Flux.flux = Flux.constant ({score = 67; posJoueur = int_of_float(frame_w)/2; posEnnemi ={posPrincipale = (25,800); offset = [|[|true;true|];[|true;true|]|]}; posMissile = Some(200,450); posBombes = [(250,400);(345,321)]; posBriques = [(100,100); (100+brique_w,100);(100,100-brique_h)]})
 let draw (frame : frame) : unit = 
   set_color green;
   fill_rect frame.posJoueur 10 (int_of_float tank_w) (int_of_float Config.tank_h);

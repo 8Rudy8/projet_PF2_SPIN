@@ -9,3 +9,6 @@ let missile_w = 5
 let missile_h = 20
 let ennemy_offset = 75
 let ennemy_size = 20
+let bombe_size = 10
+let brique_w = 10
+let brique_h = 5
