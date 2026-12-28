@@ -10,8 +10,7 @@ type frame = {
   posEnnemi : ennemisframe;
   posMissile : (int * int) option;
   posBombes : (int * int) list;
-  posBriques : (int * int) list list;
-
+  posBriques : (int * int) list;
 }
 
 val project : unit -> frame Flux.flux
